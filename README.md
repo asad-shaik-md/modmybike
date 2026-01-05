@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ModMyRide - Motorcycle Modification Marketplace
+
+A Next.js application for discovering motorcycle modifications, accessories, and planning trips.
+
+## Features
+
+- 🏍️ **Bike Selection** - Browse motorcycles by manufacturer and model
+- 🔧 **Modifications** - Curated performance, comfort, and aesthetic mods
+- 🎒 **Accessories** - Touring and protection accessories
+- 👕 **Riding Gear** - Recommended safety gear
+- 📍 **Trip Planner** - Calculate fuel costs for your journeys
+- 🤖 **AI-Powered** - Get build suggestions and trip advice using Gemini AI
+
+## Tech Stack
+
+- **Frontend**: Next.js 15, React, TypeScript, Tailwind CSS
+- **Backend**: Next.js API Routes
+- **Database**: Supabase (PostgreSQL)
+- **AI**: Google Gemini API
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
+- Node.js 18+
+- npm
+- Supabase account
+- Google Gemini API key (optional, for AI features)
+
+### 1. Install Dependencies
+
+\`\`\`bash
+npm install
+\`\`\`
+
+### 2. Set Up Supabase
+
+1. Create a new project at [supabase.com](https://supabase.com)
+2. Go to the SQL Editor in your Supabase dashboard
+3. Run the schema file: Copy and paste the contents of \`supabase/schema.sql\`
+4. Run the seed file: Copy and paste the contents of \`supabase/seed.sql\`
+
+### 3. Configure Environment Variables
+
+Update \`.env.local\` with your credentials:
+
+\`\`\`env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_GEMINI_API_KEY=your-gemini-api-key
+\`\`\`
+
+### 4. Run the Development Server
+
+\`\`\`bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+\`\`\`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+\`\`\`
+modmybike/
+├── src/
+│   ├── app/
+│   │   ├── api/           # API routes
+│   │   ├── bike/[id]/     # Bike detail page
+│   │   ├── layout.tsx     # Root layout
+│   │   └── page.tsx       # Home page
+│   ├── components/        # React components
+│   ├── lib/supabase/      # Supabase clients
+│   └── types/             # TypeScript types
+├── supabase/
+│   ├── schema.sql         # Database schema
+│   └── seed.sql           # Seed data
+└── .env.local             # Environment variables
+\`\`\`
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT License - Demo Project
